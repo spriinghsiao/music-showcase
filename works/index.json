@@ -1,29 +1,38 @@
 [
   {
     "_id": "suno-ec2fa04d-d933-42ba-95a2-38a750a9a648",
-    "title": "[祐] ぬくもりの夢 v2026.11",
-    "mood": "療癒、浪漫、溫暖",
+    "embed": "https://suno.com/embed/ec2fa04d-d933-42ba-95a2-38a750a9a648",
     "featured": true,
     "intro": "粉絲專頁 SPH AI創作家 的精選作品。「ぬくもりの夢」是溫暖的夢——窗邊雪景裡的柔光，像在寒夜裡留住的一點溫柔。直接在下方播放器按播放就能試聽。",
+    "mood": "療癒、浪漫、溫暖",
     "suno": "https://suno.com/song/ec2fa04d-d933-42ba-95a2-38a750a9a648",
-    "embed": "https://suno.com/embed/ec2fa04d-d933-42ba-95a2-38a750a9a648"
+    "title": "[祐] ぬくもりの夢 v2026.11"
   },
   {
     "_id": "suno-06b32801-86dc-4da7-b92b-270342bae3dc",
-    "title": "[祐] 數據聖杯 v2026.11",
-    "mood": "甜蜜、夢幻",
+    "embed": "https://suno.com/embed/06b32801-86dc-4da7-b92b-270342bae3dc",
     "featured": false,
     "intro": "粉絲專頁 SPH AI創作家 的作品。Singer-Songwriter × Acoustic C-Pop，明亮的鋼琴流行節奏（Upbeat Piano Pop），輕快又有故事感。直接在下方播放器按播放就能試聽。",
+    "mood": "甜蜜、夢幻",
     "suno": "https://suno.com/song/06b32801-86dc-4da7-b92b-270342bae3dc",
-    "embed": "https://suno.com/embed/06b32801-86dc-4da7-b92b-270342bae3dc"
+    "title": "[祐] 數據聖杯 v2026.11"
   },
   {
     "_id": "suno-3b134f11-f715-4b5b-bdb9-f708e7f2378e",
-    "title": "[祐] 身體節拍 (Body Rhythm) v2026.11",
-    "mood": "歡樂",
+    "embed": "https://suno.com/embed/3b134f11-f715-4b5b-bdb9-f708e7f2378e",
     "featured": false,
     "intro": "",
+    "mood": "歡樂",
     "suno": "https://suno.com/song/3b134f11-f715-4b5b-bdb9-f708e7f2378e",
-    "embed": "https://suno.com/embed/3b134f11-f715-4b5b-bdb9-f708e7f2378e"
+    "title": "[祐] 身體節拍 (Body Rhythm) v2026.11"
+  },
+  {
+    "_id": "suno-2605778e-adcd-4672-857f-06fba5672734",
+    "embed": "https://suno.com/embed/2605778e-adcd-4672-857f-06fba5672734",
+    "featured": false,
+    "intro": "",
+    "mood": "抒情",
+    "suno": "https://suno.com/song/2605778e-adcd-4672-857f-06fba5672734",
+    "title": "[祐] 只為你唱的... 笨蛋情歌 v 2026.11"
   }
 ]
