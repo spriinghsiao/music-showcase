@@ -34,5 +34,14 @@
     "mood": "抒情",
     "suno": "https://suno.com/song/2605778e-adcd-4672-857f-06fba5672734",
     "title": "[祐] 只為你唱的... 笨蛋情歌 v 2026.11"
+  },
+  {
+    "_id": "suno-4399d2af-1ad4-4c11-9f39-f2719ad0ccd1",
+    "embed": "https://suno.com/embed/4399d2af-1ad4-4c11-9f39-f2719ad0ccd1",
+    "featured": false,
+    "intro": "",
+    "mood": "浪漫、夢幻",
+    "suno": "https://suno.com/song/4399d2af-1ad4-4c11-9f39-f2719ad0ccd1",
+    "title": "[祐] 星夜 (Starry Night) v2026.11"
   }
 ]
