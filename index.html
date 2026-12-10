@@ -107,31 +107,7 @@
   .empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center;background:var(--surface2)}
   .empty h3{font-family:"Noto Serif TC",serif;margin:0 0 6px;font-size:1.2rem}
   .empty p{color:var(--muted);margin:0 auto;max-width:36em;font-size:.95rem}
-  /* FANPAGE */
-  .fanpage-card{padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
-  .fanpage-avatar{width:72px;height:72px;border-radius:20px;background:var(--plum);color:#fff;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.05rem;line-height:1.1;text-align:center;flex-shrink:0}
-  @media(prefers-color-scheme:dark){.fanpage-avatar{background:var(--accent);color:var(--accent-ink)}}
-  .fanpage-card h3{font-family:"Noto Serif TC",serif;font-size:1.4rem;margin:0;line-height:1.2}
-  .fanpage-card .fp-sub{color:var(--accent);font-weight:700;font-size:.9rem;margin-top:2px}
-  .fanpage-card p{color:var(--muted);margin:8px 0 0;font-size:.96rem}
-  .fanpage-linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
-  .fanpage-follow{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;background:#1877f2;color:#fff;font-weight:800;font-size:1rem;text-decoration:none;box-shadow:0 8px 20px rgba(24,119,242,.28)}
-  .fanpage-follow:active{transform:scale(.98)}
-  .hero-follow{background:#1877f2 !important;color:#fff !important;border-color:transparent !important}
   .byline a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
-  .fanpage-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .fanpage-tags span{font-size:.82rem;font-weight:700;background:var(--bg2);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
-  @media(max-width:560px){.fanpage-card{grid-template-columns:1fr}.fanpage-avatar{width:60px;height:60px}}
-  /* ABOUT */
-  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-  .about-card{padding:20px}
-  .about-card h3{font-family:"Noto Serif TC",serif;margin:0 0 8px}
-  .about-card p{color:var(--muted);margin:0 0 10px;font-size:.96rem}
-  .steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-  .steps li{display:flex;gap:12px;align-items:flex-start}
-  .step-n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;flex-shrink:0;font-size:.9rem}
-  .steps b{display:block}
-  .steps span{color:var(--muted);font-size:.9rem}
   footer{padding:28px 0 36px;border-top:1px solid var(--line);margin-top:8px;color:var(--muted);font-size:.88rem}
   .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:calc(100vw - 32px);text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -140,7 +116,7 @@
   .suno-open-bar span{font-size:.85rem;color:#c9a8b7}
   .suno-open-bar a{color:#fb6f92;font-weight:800;text-decoration:none;white-space:nowrap}
   @media(max-width:760px){
-    .hero-grid,.about-grid,.works-grid{grid-template-columns:1fr}
+    .hero-grid,.works-grid{grid-template-columns:1fr}
     .hero{padding-top:18px}
   }
 </style>
@@ -179,7 +155,7 @@
       <h3>這個分類還沒有作品</h3>
       <p>換個心情分類看看，或回到粉絲專頁追蹤最新發布。</p>
       <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <a class="btn" href="#fanpage">回到粉絲專頁資訊</a>
+        <a class="btn" href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener">前往粉絲專頁</a>
       </div>
     </div>
 
@@ -191,47 +167,6 @@
     <div class="pagination" id="pagination" aria-label="作品分頁"></div>
   </section>
 
-
-
-  <!-- FANPAGE -->
-  <section id="fanpage">
-    <div class="card fanpage-card">
-      <div class="fanpage-avatar">SPH<br>AI</div>
-      <div>
-        <h3><a href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">SPH AI創作家</a></h3>
-        <div class="fp-sub">粉絲專頁 · 本展示區的來源與歸屬 · 點名稱即可前往追蹤</div>
-        <p>這個展示區不是個人介紹頁，而是直接跟粉絲專頁「<a href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener" style="font-weight:700">SPH AI創作家</a>」連在一起：新歌先在專頁發布、跟粉絲互動，這裡則把作品完整收好——歌名、心情分類、簡介、精選歌詞和 Suno 試聽都放在同一面牆上，方便從專頁點進來的朋友一次聽完、讀完。</p>
-        <p>從專頁來的訪客可以在這裡找到每一首歌的完整版；喜歡的作品，也歡迎回到專頁留言、分享，讓更多人聽見。還沒追蹤的朋友，點下方按鈕就能直接前往粉絲專頁。</p>
-        <div class="fanpage-tags"><span>粉絲專頁：SPH AI創作家</span><span>內容：AI 情歌創作</span><span>形式：歌詞 + Suno 試聽</span></div>
-        <div class="fanpage-linkrow">
-          <a class="fanpage-follow" href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener">SPH AI創作家 ↗</a>
-          <a class="btn" href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener">追蹤粉絲專頁</a>
-          <button class="btn" type="button" id="fanpageCopy">複製專頁連結</button>
-        </div>
-        <p class="hint">粉絲專頁連結：<a href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener" style="word-break:break-all">https://www.facebook.com/share/19zZYZC8yA/?</a> — 點「SPH AI創作家」就會在新分頁開啟 Facebook 粉絲專頁。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section>
-    <div class="about-grid">
-      <div class="card about-card">
-        <h3>關於粉絲專頁 SPH AI 創作家</h3>
-        <p>「SPH AI 創作家」是分享 AI 情歌創作的粉絲專頁，這個展示區就是專頁的作品庫：專頁負責發布與互動，這裡負責把每一首歌完整留下來。</p>
-        <p>每首作品會呈現三個部分：歌名與心情分類、一段簡單簡介，以及歌詞描述或精選歌詞。有 Suno 連結的作品會直接內嵌播放器，訪客不用離開頁面就能試聽。</p>
-        <p style="margin:0">想留言、按讚或追蹤最新作品，請回到粉絲專頁「SPH AI 創作家」；想一次聽完所有歌，就留在這個展示區慢慢聽。</p>
-      </div>
-      <div class="card about-card">
-        <h3>專頁與展示區怎麼連動</h3>
-        <ul class="steps">
-          <li><span class="step-n">1</span><div><b>在粉絲專頁發布新歌</b><span>先在「SPH AI 創作家」專頁分享，讓粉絲第一時間看到。</span></div></li>
-          <li><span class="step-n">2</span><div><b>整理成完整作品</b><span>為每一首歌補上簡介與歌詞描述，完整收進展示牆，粉絲點進來就能邊聽邊讀。</span></div></li>
-          <li><span class="step-n">3</span><div><b>把展示區連結貼回專頁</b><span>專頁貼文帶上這個展示區，粉絲點進來就能邊聽邊讀完整歌詞故事。</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
@@ -447,16 +382,6 @@
     });
   }
 
-  // Fanpage copy link
-  var fanpageCopyBtn = $('fanpageCopy');
-  if(fanpageCopyBtn){
-    fanpageCopyBtn.addEventListener('click', function(){
-      var url = 'https://www.facebook.com/share/19zZYZC8yA/?';
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(function(){ toast('粉絲專頁連結已複製：SPH AI創作家'); }).catch(function(){ toast('複製失敗，請長按連結複製'); });
-      } else { toast('粉絲專頁：SPH AI創作家'); }
-    });
-  }
 
   // Load the catalog, then render. Lyrics stay in per-song files until opened.
   fetch('works/index.json').then(function(r){
