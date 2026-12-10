@@ -189,7 +189,7 @@
     <!-- 精選作品直接寫在頁面裡：就算 JavaScript 沒有執行（例如舊版 Safari），作品與播放器也會顯示 -->
     <div class="works-grid" id="worksGrid">
       <article class="card work-card">
-        <div class="work-top"><span class="featured-badge">★ 精選</span><h3>[祐] ぬくもりの夢 v2026.11</h3></div>
+        <div class="work-top"><h3>[祐] ぬくもりの夢 v2026.11</h3><span class="featured-badge">★ 精選</span></div>
         <div><span class="tag">療癒</span></div>
         <p class="work-intro">粉絲專頁 SPH AI創作家 的精選作品。「ぬくもりの夢」是溫暖的夢——窗邊雪景裡的柔光，像在寒夜裡留住的一點溫柔。直接在下方播放器按播放就能試聽。</p>
         <div class="work-frame"><iframe title="Suno 預覽 - [祐] ぬくもりの夢 v2026.11" src="https://suno.com/embed/ec2fa04d-d933-42ba-95a2-38a750a9a648" width="760" height="240" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"><a href="https://suno.com/song/ec2fa04d-d933-42ba-95a2-38a750a9a648">Listen on Suno</a></iframe><div class="suno-fallback"><div class="fb-title">[祐] ぬくもりの夢 v2026.11</div><div class="fb-note">Safari 可能擋下了 Suno 內嵌播放器（跨站追蹤防護）。點下方按鈕就能直接在 Suno 收聽這首歌。</div><a class="fb-btn" href="https://suno.com/song/ec2fa04d-d933-42ba-95a2-38a750a9a648" target="_blank" rel="noopener">在 Suno 開啟收聽 ↗</a></div></div>
@@ -432,7 +432,7 @@ Suno 內嵌：https://suno.com/embed/ec2fa04d-d933-42ba-95a2-38a750a9a648
       var sunoLink = w.suno ? '<a class="btn" href="'+escapeHtml(songUrl2)+'" target="_blank" rel="noopener">在 Suno 開啟 ↗</a>' : '';
       var copyBtn = w.suno ? '<button class="btn" type="button" data-copy="'+escapeHtml(songUrl2)+'">複製連結</button>' : '';
       return '<article class="card work-card">'
-        + '<div class="work-top">' + (w.featured ? '<span class="featured-badge">★ 精選</span>' : '') + '<h3>'+escapeHtml(w.title)+'</h3></div>'
+        + '<div class="work-top"><h3>'+escapeHtml(w.title)+'</h3>' + (w.featured ? '<span class="featured-badge">★ 精選</span>' : '') + '</div>'
         + '<div><span class="tag">'+escapeHtml(w.mood)+'</span></div>'
         + (w.intro ? '<p class="work-intro">'+escapeHtml(w.intro)+'</p>' : '')
         + frameHtml
