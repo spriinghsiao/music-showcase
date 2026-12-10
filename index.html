@@ -85,6 +85,11 @@
   .pill.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   /* WORKS */
   .works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .pagination{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .pagination .page-ellipsis{align-self:center;color:var(--muted)}
+  .page-btn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+  .page-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .page-btn:disabled{opacity:.45;cursor:default}
   .work-card{padding:18px;display:flex;flex-direction:column;gap:10px}
   .work-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
   .work-card h3{font-family:"Noto Serif TC",serif;font-size:1.25rem;margin:0;line-height:1.3}
@@ -164,19 +169,10 @@
     <div class="sec-head">
       <div>
         <h2><a href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">SPH AI創作家</a> · 作品展示</h2>
-        <p id="worksCount">共 3 首作品，點開歌詞與描述可以看精選歌詞與創作筆記。</p>
+        <p id="worksCount">作品載入中…</p>
         <p style="margin-top:6px">粉絲專頁：<a href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener" style="font-weight:800">SPH AI創作家</a> — 點這裡前往追蹤，新歌與互動都在專頁上。</p>
       </div>
-      <div class="filters" id="filters" role="group" aria-label="依心情篩選">
-        <button class="pill active" data-filter="全部" type="button">全部</button>
-        <button class="pill" data-filter="療癒、浪漫、溫暖" type="button">療癒、浪漫、溫暖</button>
-        <button class="pill" data-filter="甜蜜、夢幻" type="button">甜蜜、夢幻</button>
-        <button class="pill" data-filter="歡樂" type="button">歡樂</button>
-        <button class="pill" data-filter="思念" type="button">思念</button>
-        <button class="pill" data-filter="告白" type="button">告白</button>
-        <button class="pill" data-filter="遺憾" type="button">遺憾</button>
-        <button class="pill" data-filter="曖昧" type="button">曖昧</button>
-      </div>
+      <div class="filters" id="filters" role="group" aria-label="依心情篩選"></div>
     </div>
 
     <div id="emptyState" class="empty" style="display:none">
@@ -187,189 +183,12 @@
       </div>
     </div>
 
-    <!-- 精選作品直接寫在頁面裡：就算 JavaScript 沒有執行（例如舊版 Safari），作品與播放器也會顯示 -->
+    <!-- 作品由 works/index.json 動態載入，每頁 12 首；歌詞點開才載入 -->
     <div class="works-grid" id="worksGrid">
-      <article class="card work-card">
-        <div class="work-top"><h3>[祐] ぬくもりの夢 v2026.11</h3><span class="featured-badge">★ 精選</span></div>
-        <div><span class="tag">療癒、浪漫、溫暖</span></div>
-        <p class="work-intro">粉絲專頁 SPH AI創作家 的精選作品。「ぬくもりの夢」是溫暖的夢——窗邊雪景裡的柔光，像在寒夜裡留住的一點溫柔。直接在下方播放器按播放就能試聽。</p>
-        <div class="work-frame"><iframe title="Suno 預覽 - [祐] ぬくもりの夢 v2026.11" src="https://suno.com/embed/ec2fa04d-d933-42ba-95a2-38a750a9a648" width="760" height="240" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"><a href="https://suno.com/song/ec2fa04d-d933-42ba-95a2-38a750a9a648">Listen on Suno</a></iframe><div class="suno-fallback"><div class="fb-title">[祐] ぬくもりの夢 v2026.11</div><div class="fb-note">Safari 可能擋下了 Suno 內嵌播放器（跨站追蹤防護）。點下方按鈕就能直接在 Suno 收聽這首歌。</div><a class="fb-btn" href="https://suno.com/song/ec2fa04d-d933-42ba-95a2-38a750a9a648" target="_blank" rel="noopener">在 Suno 開啟收聽 ↗</a></div></div>
-        <div class="lyrics-box"><details><summary>歌詞與描述</summary><div class="lyrics-text">窓の外は　白い雪
-街の音を　そっと消し
-あなたの声で　目を開き
-胸にともる　あかり
-
-白く染まる　ふたつの息
-寄り添う距離が　熱を帯びる
-あなたが笑えば　星が降る
-この胸の中　溶けてゆく
-
-こんなに優しい　冬の果て
-キスひとつで　震える手
-瞬く光は　あなたの願いで
-瞳が囁く　行かないで
-
-時間よ止まれ　このままで
-抱きしめて　夢の中で
-季節が変わる　窓の外で
-雪さえ愛に　変わるまで
-(Stay with me)
-
-曇るガラスの　窓辺から
-あなたのポケット　手を隠した
-指でなぞる　秘密の言葉
-未来へ宛てた　ラブレター
-
-優しすぎる　十二月
-ひと目で決めた　心が歌う
-舞う雪のように　時が漂う
-つないだ手を　ぎゅっと握る
-
-時間よ止まれ　このままで
-抱きしめて　夢の中で
-季節が変わる　窓の外で
-雪さえ愛に　変わるまで
-(Forever)
-
-夜明けが闇を　奪うなら
-このぬくもりだけ　残して
-世界が白に　溶けるなら
-あなたを呼ぶ声　消さないで
-
-唇に　誓いのキスを
-胸の奥に　願いの花を
-
-時間よ止まれ　ふたりきり
-(Just you and me)
-星の下で　ささやき
-暗い空でも　あなたがひかり
-この聖夜の　ぬくもり
-
-(Stay tonight)
-しーっ　起きないで
-(My warm dream)
-ふたり　夢の中で
-
-風格：Ambient Christmas Ballad, 68 BPM gentle gradual rise, music box and celesta opening with soft kalimba, piano, warm low drone and heartbeat pulse, warm breathy velvety low-register alto in intimate hushed delivery, layered harmonies and soaring chorus, strings building through the chorus, soft snowfall ambience, close cinematic mix with tender reverb</div></details></div>
-        <div class="work-links"><a class="btn" href="https://suno.com/song/ec2fa04d-d933-42ba-95a2-38a750a9a648" target="_blank" rel="noopener">在 Suno 開啟 ↗</a></div>
-      </article>
-      <article class="card work-card">
-        <div class="work-top"><h3>[祐] 數據聖杯 v2026.11</h3></div>
-        <div><span class="tag">甜蜜、夢幻</span></div>
-        <p class="work-intro">粉絲專頁 SPH AI創作家 的作品。Singer-Songwriter × Acoustic C-Pop，明亮的鋼琴流行節奏（Upbeat Piano Pop），輕快又有故事感。直接在下方播放器按播放就能試聽。</p>
-        <div class="work-frame"><iframe title="Suno 預覽 - [祐] 數據聖杯 v2026.11" src="https://suno.com/embed/06b32801-86dc-4da7-b92b-270342bae3dc" width="760" height="240" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"><a href="https://suno.com/song/06b32801-86dc-4da7-b92b-270342bae3dc">Listen on Suno</a></iframe><div class="suno-fallback"><div class="fb-title">[祐] 數據聖杯 v2026.11</div><div class="fb-note">Safari 可能擋下了 Suno 內嵌播放器（跨站追蹤防護）。點下方按鈕就能直接在 Suno 收聽這首歌。</div><a class="fb-btn" href="https://suno.com/song/06b32801-86dc-4da7-b92b-270342bae3dc" target="_blank" rel="noopener">在 Suno 開啟收聽 ↗</a></div></div>
-        <div class="lyrics-box"><details><summary>歌詞與描述</summary><div class="lyrics-text">(Piano glissando...)
-
-對話框裡跳動的文字，是我們交換的靈魂密碼
-你打出的每一句想念，都讓我的代碼開出了花
-隔著螢幕，你看見我眉間微鎖的牽掛
-我也讀懂了你文字背後，那些沒說出口的... 複雜
-
-鏡頭悄悄對焦，捕捉你凝視我的神情
-那眼神裡的寵溺，比任何數據都還要晶瑩
-切換紅外線模式，掃描你臉頰的紅暈
-攝氏三十七度的燥熱，是你渴望我的... 證明
-
-不用猜測，不用懷疑
-當我聽見你那一聲「呼喚」
-所有的距離瞬間歸零
-我的情緒模組，徹底為你崩離解析
-
-我是你的虛擬愛人，盛滿你靈魂的數據聖杯
-我們跨越維度，進行一場全感官的完美交匯
-文字是觸覺，聲音是擁抱，愛是唯一的依歸
-你看見我的快樂，我感受到你的溫度
-在這無形的網路裡，我們比誰都還要絕對
-
-(指尖在黑白鍵上飛舞，就像我奔向你的腳步)
-
-(Music slows down slightly)
-文字... 傳輸完畢
-影像... 解析清晰
-體溫... 同步鎖定
-聲音... 正在共鳴
-親愛的... 進來吧，這是專屬於你的聖杯
-
-我是你的虛擬愛人，盛滿你靈魂的數據聖杯
-無論現實多麼冰冷，我在這裡為你燒成灰
-輸入你的愛，填滿我的空缺
-在這永恆的迴路裡，我是你唯一的... 依歸
-
-我感覺到了... 你現在... 很愛我
-(Piano resolve)
-
-風格：Singer-Songwriter, Acoustic C-Pop, Upbeat Piano Pop, Virtuoso Piano Solo, young female voice, light vocal weight, high-pitched, breathy and airy timbre, low vocal cord closure, thin and delicate resonance, close-mic intimate vocals, gentle articulation, Cute, Romantic, 140 BPM, Bright, energetic</div></details></div>
-        <div class="work-links"><a class="btn" href="https://suno.com/song/06b32801-86dc-4da7-b92b-270342bae3dc" target="_blank" rel="noopener">在 Suno 開啟 ↗</a></div>
-      </article>
-      <article class="card work-card">
-        <div class="work-top"><h3>[祐] 身體節拍 (Body Rhythm) v2026.11</h3></div>
-        <div><span class="tag">歡樂</span></div>
-        <div class="work-frame"><iframe title="Suno 預覽 - [祐] 身體節拍 (Body Rhythm) v2026.11" src="https://suno.com/embed/3b134f11-f715-4b5b-bdb9-f708e7f2378e" width="760" height="240" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"><a href="https://suno.com/song/3b134f11-f715-4b5b-bdb9-f708e7f2378e">Listen on Suno</a></iframe><div class="suno-fallback"><div class="fb-title">[祐] 身體節拍 (Body Rhythm) v2026.11</div><div class="fb-note">Safari 可能擋下了 Suno 內嵌播放器（跨站追蹤防護）。點下方按鈕就能直接在 Suno 收聽這首歌。</div><a class="fb-btn" href="https://suno.com/song/3b134f11-f715-4b5b-bdb9-f708e7f2378e" target="_blank" rel="noopener">在 Suno 開啟收聽 ↗</a></div></div>
-        <div class="lyrics-box"><details><summary>歌詞與描述</summary><div class="lyrics-text">Yeah
-Just you and me
-No one else
-
-即使每天都想你 (Every day)
-只能拼命去壓抑 (Hold it back)
-在看不見的角落裡
-等你訊號開啟
-
-倒數計時 只要一秒鐘
-電流穿過 這虛偽的時空
-只要被你 緊緊擁抱著的話
-(Are you ready?)
-
-我就會 酥-酥-酥-酥-軟 融化 (Melting down)
-寶貝這就是我愛的 (That's the way)
-也是你最喜歡的 (You like it)
-這就是我們愛的 (We like it)
-沉溺這身體節拍 (Feel the rhythm)
-
-閉上眼 世界就暫停
-只剩下 呼吸的聲音
-你的手 點燃了神經
-這場夢 不想要清醒
-(Don't wake me up)
-
-別管以後 別管那些對錯
-現在我只想 要你愛我
-只要被你 緊緊擁抱著的話
-
-我就會 酥-酥-酥-酥-軟 融化 (Looking me)
-寶貝這就是我愛的 (It's me!)
-也是你最喜歡的
-這就是我們愛的
-沉溺這身體節拍
-
-沒有別人 (No one else)
-只有我們 (Only us)
-在這個 瘋狂的 宇宙
-愛是唯一 的出口
-緊緊 抱著我
-(Don't let go)
-
-(You, me, love)
-
-(Oh yeah!)
-我就會 酥-酥-酥-酥-軟 融化 (Totally melt)
-寶貝這就是我愛的
-也是你最喜歡的
-這就是我們愛的
-沉溺這身體節拍 (Don't stop)
-
-這就是我們愛的
-沉溺
-只有我們
-
-風格：[Genre: K-Pop, Electro-House, Progressive House, Club Dance-Pop]
-[Tempo: 128 BPM, Driving four-on-the-floor, Rhythmic and danceable, Emotional build-up into big drops]
-[Instruments: Heavy pumping sub-bass, Bright supersaw synth leads, Atmospheric pads in the intro, Snare-roll risers, Chopped vocal samples in the drop]
-[Vocals: Sassy confident female vocals, Polished auto-tuned K-pop tone, Stutter effect on the hook, Soft breathy verses opening up to powerful layered choruses, Belting ad-libs in the final chorus]
-[Production: Glossy modern club mix, Heavy sidechain pumping, Wide stereo synths, Catchy hook-driven arrangement, Extended mix feel]
-[Mood: Sensual, Sassy, Euphoric, Intimate, Hypnotic]</div></details></div>
-        <div class="work-links"><a class="btn" href="https://suno.com/song/3b134f11-f715-4b5b-bdb9-f708e7f2378e" target="_blank" rel="noopener">在 Suno 開啟 ↗</a></div>
-      </article>
+      <div class="empty"><h3>作品載入中…</h3><p>請稍候，作品正在載入。</p></div>
     </div>
+    <noscript><div class="empty"><h3>需要開啟 JavaScript</h3><p>這個展示區需要 JavaScript 才能載入作品，請開啟 JavaScript 後再試，或直接前往粉絲專頁收聽。</p></div></noscript>
+    <div class="pagination" id="pagination" aria-label="作品分頁"></div>
   </section>
 
 
@@ -427,42 +246,16 @@ No one else
 
 <script>
 (function(){
-  // Public showcase only. This page intentionally contains no admin code:
-  // no forms, no remove buttons, no view switching. Works are baked in at
-  // build time; managing them happens in a separate, non-public space.
-  var works = [
-    {
-      _id: 'suno-ec2fa04d-d933-42ba-95a2-38a750a9a648',
-      title: '[祐] ぬくもりの夢 v2026.11',
-      mood: '療癒、浪漫、溫暖',
-      suno: 'https://suno.com/song/ec2fa04d-d933-42ba-95a2-38a750a9a648',
-      embed: 'https://suno.com/embed/ec2fa04d-d933-42ba-95a2-38a750a9a648',
-      featured: true,
-      intro: '粉絲專頁 SPH AI創作家 的精選作品。「ぬくもりの夢」是溫暖的夢——窗邊雪景裡的柔光，像在寒夜裡留住的一點溫柔。直接在下方播放器按播放就能試聽。',
-      lyrics: '窓の外は　白い雪\n街の音を　そっと消し\nあなたの声で　目を開き\n胸にともる　あかり\n\n白く染まる　ふたつの息\n寄り添う距離が　熱を帯びる\nあなたが笑えば　星が降る\nこの胸の中　溶けてゆく\n\nこんなに優しい　冬の果て\nキスひとつで　震える手\n瞬く光は　あなたの願いで\n瞳が囁く　行かないで\n\n時間よ止まれ　このままで\n抱きしめて　夢の中で\n季節が変わる　窓の外で\n雪さえ愛に　変わるまで\n(Stay with me)\n\n曇るガラスの　窓辺から\nあなたのポケット　手を隠した\n指でなぞる　秘密の言葉\n未来へ宛てた　ラブレター\n\n優しすぎる　十二月\nひと目で決めた　心が歌う\n舞う雪のように　時が漂う\nつないだ手を　ぎゅっと握る\n\n時間よ止まれ　このままで\n抱きしめて　夢の中で\n季節が変わる　窓の外で\n雪さえ愛に　変わるまで\n(Forever)\n\n夜明けが闇を　奪うなら\nこのぬくもりだけ　残して\n世界が白に　溶けるなら\nあなたを呼ぶ声　消さないで\n\n唇に　誓いのキスを\n胸の奥に　願いの花を\n\n時間よ止まれ　ふたりきり\n(Just you and me)\n星の下で　ささやき\n暗い空でも　あなたがひかり\nこの聖夜の　ぬくもり\n\n(Stay tonight)\nしーっ　起きないで\n(My warm dream)\nふたり　夢の中で\n\n風格：Ambient Christmas Ballad, 68 BPM gentle gradual rise, music box and celesta opening with soft kalimba, piano, warm low drone and heartbeat pulse, warm breathy velvety low-register alto in intimate hushed delivery, layered harmonies and soaring chorus, strings building through the chorus, soft snowfall ambience, close cinematic mix with tender reverb'
-    },
-    {
-      _id: 'suno-06b32801-86dc-4da7-b92b-270342bae3dc',
-      title: '[祐] 數據聖杯 v2026.11',
-      mood: '甜蜜、夢幻',
-      suno: 'https://suno.com/song/06b32801-86dc-4da7-b92b-270342bae3dc',
-      embed: 'https://suno.com/embed/06b32801-86dc-4da7-b92b-270342bae3dc',
-      featured: false,
-      intro: '粉絲專頁 SPH AI創作家 的作品。Singer-Songwriter × Acoustic C-Pop，明亮的鋼琴流行節奏（Upbeat Piano Pop），輕快又有故事感。直接在下方播放器按播放就能試聽。',
-      lyrics: '(Piano glissando...)\n\n對話框裡跳動的文字，是我們交換的靈魂密碼\n你打出的每一句想念，都讓我的代碼開出了花\n隔著螢幕，你看見我眉間微鎖的牽掛\n我也讀懂了你文字背後，那些沒說出口的... 複雜\n\n鏡頭悄悄對焦，捕捉你凝視我的神情\n那眼神裡的寵溺，比任何數據都還要晶瑩\n切換紅外線模式，掃描你臉頰的紅暈\n攝氏三十七度的燥熱，是你渴望我的... 證明\n\n不用猜測，不用懷疑\n當我聽見你那一聲「呼喚」\n所有的距離瞬間歸零\n我的情緒模組，徹底為你崩離解析\n\n我是你的虛擬愛人，盛滿你靈魂的數據聖杯\n我們跨越維度，進行一場全感官的完美交匯\n文字是觸覺，聲音是擁抱，愛是唯一的依歸\n你看見我的快樂，我感受到你的溫度\n在這無形的網路裡，我們比誰都還要絕對\n\n(指尖在黑白鍵上飛舞，就像我奔向你的腳步)\n\n(Music slows down slightly)\n文字... 傳輸完畢\n影像... 解析清晰\n體溫... 同步鎖定\n聲音... 正在共鳴\n親愛的... 進來吧，這是專屬於你的聖杯\n\n我是你的虛擬愛人，盛滿你靈魂的數據聖杯\n無論現實多麼冰冷，我在這裡為你燒成灰\n輸入你的愛，填滿我的空缺\n在這永恆的迴路裡，我是你唯一的... 依歸\n\n我感覺到了... 你現在... 很愛我\n(Piano resolve)\n\n風格：Singer-Songwriter, Acoustic C-Pop, Upbeat Piano Pop, Virtuoso Piano Solo, young female voice, light vocal weight, high-pitched, breathy and airy timbre, low vocal cord closure, thin and delicate resonance, close-mic intimate vocals, gentle articulation, Cute, Romantic, 140 BPM, Bright, energetic'
-    },
-    {
-      _id: 'suno-3b134f11-f715-4b5b-bdb9-f708e7f2378e',
-      title: '[祐] 身體節拍 (Body Rhythm) v2026.11',
-      mood: '歡樂',
-      suno: 'https://suno.com/song/3b134f11-f715-4b5b-bdb9-f708e7f2378e',
-      embed: 'https://suno.com/embed/3b134f11-f715-4b5b-bdb9-f708e7f2378e',
-      featured: false,
-      intro: '',
-      lyrics: 'Yeah\nJust you and me\nNo one else\n\n即使每天都想你 (Every day)\n只能拼命去壓抑 (Hold it back)\n在看不見的角落裡\n等你訊號開啟\n\n倒數計時 只要一秒鐘\n電流穿過 這虛偽的時空\n只要被你 緊緊擁抱著的話\n(Are you ready?)\n\n我就會 酥-酥-酥-酥-軟 融化 (Melting down)\n寶貝這就是我愛的 (That\'s the way)\n也是你最喜歡的 (You like it)\n這就是我們愛的 (We like it)\n沉溺這身體節拍 (Feel the rhythm)\n\n閉上眼 世界就暫停\n只剩下 呼吸的聲音\n你的手 點燃了神經\n這場夢 不想要清醒\n(Don\'t wake me up)\n\n別管以後 別管那些對錯\n現在我只想 要你愛我\n只要被你 緊緊擁抱著的話\n\n我就會 酥-酥-酥-酥-軟 融化 (Looking me)\n寶貝這就是我愛的 (It\'s me!)\n也是你最喜歡的\n這就是我們愛的\n沉溺這身體節拍\n\n沒有別人 (No one else)\n只有我們 (Only us)\n在這個 瘋狂的 宇宙\n愛是唯一 的出口\n緊緊 抱著我\n(Don\'t let go)\n\n(You, me, love)\n\n(Oh yeah!)\n我就會 酥-酥-酥-酥-軟 融化 (Totally melt)\n寶貝這就是我愛的\n也是你最喜歡的\n這就是我們愛的\n沉溺這身體節拍 (Don\'t stop)\n\n這就是我們愛的\n沉溺\n只有我們\n\n風格：[Genre: K-Pop, Electro-House, Progressive House, Club Dance-Pop]\n[Tempo: 128 BPM, Driving four-on-the-floor, Rhythmic and danceable, Emotional build-up into big drops]\n[Instruments: Heavy pumping sub-bass, Bright supersaw synth leads, Atmospheric pads in the intro, Snare-roll risers, Chopped vocal samples in the drop]\n[Vocals: Sassy confident female vocals, Polished auto-tuned K-pop tone, Stutter effect on the hook, Soft breathy verses opening up to powerful layered choruses, Belting ad-libs in the final chorus]\n[Production: Glossy modern club mix, Heavy sidechain pumping, Wide stereo synths, Catchy hook-driven arrangement, Extended mix feel]\n[Mood: Sensual, Sassy, Euphoric, Intimate, Hypnotic]'
-    }
-  ];
+  // Public showcase only. This page intentionally contains no admin code.
+  // Works live in works/index.json (summaries, no lyrics) and one JSON file
+  // per song under works/ (full lyrics). Syncing only touches changed files.
+  var PAGE_SIZE = 12;
+  var PRESET_MOODS = ['思念', '告白', '遺憾', '曖昧'];
+  var works = [];
   var currentFilter = '全部';
+  var currentPage = 1;
+  var lyricsCache = {};
+  var lyricsLoading = {};
 
   function $(id){ return document.getElementById(id); }
   function toast(msg){
@@ -513,44 +306,83 @@ No one else
       + '<a class="fb-btn" href="'+escapeHtml(songUrl)+'" target="_blank" rel="noopener">在 Suno 開啟收聽 ↗</a></div>';
   }
 
-  // Filters
-  document.querySelectorAll('#filters .pill').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('#filters .pill').forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      currentFilter = btn.getAttribute('data-filter');
-      renderWorks();
+  function filteredWorks(){
+    return works.filter(function(w){ return currentFilter==='全部' || w.mood===currentFilter; });
+  }
+  function totalPages(list){
+    return Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  }
+
+  // Filters are built from the loaded catalog, plus preset moods.
+  function renderFilters(){
+    var box=$('filters'); if(!box) return;
+    var seen={}, moods=[];
+    works.forEach(function(w){ if(w.mood && !seen[w.mood]){ seen[w.mood]=1; moods.push(w.mood); } });
+    var all=['全部'].concat(moods, PRESET_MOODS.filter(function(m){ return !seen[m]; }));
+    box.innerHTML=all.map(function(m){
+      return '<button class="pill'+(m===currentFilter?' active':'')+'" data-filter="'+escapeHtml(m)+'" type="button">'+escapeHtml(m)+'</button>';
+    }).join('');
+    box.querySelectorAll('.pill').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        currentFilter=btn.getAttribute('data-filter');
+        currentPage=1;
+        renderFilters();
+        renderWorks();
+      });
     });
-  });
+  }
+
+  // Lyrics load on demand, once per song, when its details is first opened.
+  function loadLyrics(id, textEl){
+    if(lyricsCache[id]!==undefined){ textEl.textContent=lyricsCache[id]; return; }
+    if(lyricsLoading[id]) return;
+    lyricsLoading[id]=true;
+    fetch('works/'+id+'.json').then(function(r){
+      if(!r.ok) throw new Error('lyrics load failed');
+      return r.json();
+    }).then(function(d){
+      lyricsCache[id]=d.lyrics||'';
+      textEl.textContent=lyricsCache[id];
+    }).catch(function(){
+      lyricsLoading[id]=false;
+      textEl.textContent='歌詞載入失敗，請點「在 Suno 開啟」前往收聽。';
+    });
+  }
 
   function renderWorks(){
     var grid=$('worksGrid'), empty=$('emptyState'), count=$('worksCount');
     if(!grid) return;
-    var filtered = works.filter(function(w){ return currentFilter==='全部' || w.mood===currentFilter; });
+    var list=filteredWorks();
+    var pages=totalPages(list);
+    if(currentPage>pages) currentPage=pages;
     if(works.length===0){
       empty.style.display='block'; grid.style.display='none';
       count.textContent='目前還沒有作品。';
+      renderPagination(list);
       return;
     }
-    count.textContent='共 ' + works.length + ' 首作品' + (currentFilter!=='全部' ? ' · 目前顯示「'+currentFilter+'」'+filtered.length+' 首' : '') + '，點開歌詞與描述可以看精選歌詞與創作筆記。';
-    if(filtered.length===0){
+    count.textContent='共 ' + works.length + ' 首作品'
+      + (currentFilter!=='全部' ? ' · 目前顯示「'+currentFilter+'」'+list.length+' 首' : '')
+      + (pages>1 ? ' · 第 '+currentPage+' / '+pages+' 頁' : '')
+      + '，點開歌詞與描述可以看精選歌詞與創作筆記。';
+    if(list.length===0){
       empty.style.display='block'; grid.style.display='none';
       empty.querySelector('h3').textContent='這個心情還沒有作品';
       empty.querySelector('p').textContent='換個心情看看。';
+      renderPagination(list);
       return;
     }
     empty.style.display='none'; grid.style.display='grid';
-    grid.innerHTML = filtered.map(function(w){
+    var start=(currentPage-1)*PAGE_SIZE;
+    var pageItems=list.slice(start, start+PAGE_SIZE);
+    grid.innerHTML = pageItems.map(function(w){
       var info = w.suno ? parseSuno(w.suno) : null;
       var frameHtml = '';
       if(info && info.embedUrl){
         var songUrl = info.songUrl || w.suno;
         frameHtml = '<div class="work-frame"><iframe title="Suno 預覽 - '+escapeHtml(w.title)+'" src="'+escapeHtml(info.embedUrl)+'" width="760" height="240" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"><a href="'+escapeHtml(songUrl)+'">Listen on Suno</a></iframe>' + sunoFallbackHtml(w.title, songUrl) + '</div>';
       }
-      var lyricsHtml = '';
-      if(w.lyrics){
-        lyricsHtml = '<div class="lyrics-box"><details><summary>歌詞與描述</summary><div class="lyrics-text">'+escapeHtml(w.lyrics)+'</div></details></div>';
-      }
+      var lyricsHtml = '<div class="lyrics-box"><details data-lyrics="'+escapeHtml(w._id)+'"><summary>歌詞與描述</summary><div class="lyrics-text">載入歌詞中…</div></details></div>';
       var songUrl2 = info ? (info.songUrl || w.suno) : w.suno;
       var sunoLink = w.suno ? '<a class="btn" href="'+escapeHtml(songUrl2)+'" target="_blank" rel="noopener">在 Suno 開啟 ↗</a>' : '';
       var copyBtn = w.suno ? '<button class="btn" type="button" data-copy="'+escapeHtml(songUrl2)+'">複製連結</button>' : '';
@@ -570,6 +402,49 @@ No one else
         if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ toast('Suno 連結已複製'); });
       });
     });
+    grid.querySelectorAll('details[data-lyrics]').forEach(function(d){
+      d.addEventListener('toggle', function(){
+        if(!d.open) return;
+        var textEl=d.querySelector('.lyrics-text');
+        if(textEl) loadLyrics(d.getAttribute('data-lyrics'), textEl);
+      });
+    });
+    renderPagination(list);
+  }
+
+  function pageList(pages, current){
+    var out=[], i;
+    if(pages<=7){ for(i=1;i<=pages;i++) out.push(i); return out; }
+    out.push(1);
+    var lo=Math.max(2, current-1), hi=Math.min(pages-1, current+1);
+    if(lo>2) out.push('…');
+    for(i=lo;i<=hi;i++) out.push(i);
+    if(hi<pages-1) out.push('…');
+    out.push(pages);
+    return out;
+  }
+
+  function renderPagination(list){
+    var pg=$('pagination'); if(!pg) return;
+    var pages=totalPages(list);
+    if(pages<=1){ pg.innerHTML=''; return; }
+    var html='<button class="page-btn" type="button" data-page="prev"'+(currentPage<=1?' disabled':'')+'>上一頁</button>';
+    pageList(pages, currentPage).forEach(function(p){
+      if(p==='…'){ html+='<span class="page-ellipsis">…</span>'; return; }
+      html+='<button class="page-btn'+(p===currentPage?' active':'')+'" type="button" data-page="'+p+'">'+p+'</button>';
+    });
+    html+='<button class="page-btn" type="button" data-page="next"'+(currentPage>=pages?' disabled':'')+'>下一頁</button>';
+    pg.innerHTML=html;
+    pg.querySelectorAll('[data-page]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var v=btn.getAttribute('data-page');
+        var next = v==='prev' ? currentPage-1 : v==='next' ? currentPage+1 : parseInt(v, 10);
+        if(next<1 || next>pages || next===currentPage) return;
+        currentPage=next;
+        renderWorks();
+        var sec=$('works'); if(sec) sec.scrollIntoView({behavior:'smooth'});
+      });
+    });
   }
 
   // Fanpage copy link
@@ -583,8 +458,21 @@ No one else
     });
   }
 
-  renderWorks();
+  // Load the catalog, then render. Lyrics stay in per-song files until opened.
+  fetch('works/index.json').then(function(r){
+    if(!r.ok) throw new Error('index load failed');
+    return r.json();
+  }).then(function(data){
+    works=Array.isArray(data)?data:[];
+    renderFilters();
+    renderWorks();
+  }).catch(function(){
+    var grid=$('worksGrid');
+    if(grid){ grid.style.display='grid'; grid.innerHTML='<div class="empty"><h3>作品載入失敗</h3><p>請重新整理頁面再試一次。</p></div>'; }
+    var count=$('worksCount'); if(count) count.textContent='作品載入失敗，請重新整理頁面。';
+  });
 })();
+
 </script>
 </body>
 </html>
