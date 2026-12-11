@@ -104,10 +104,13 @@
   .mv-frame iframe{width:100%;height:100%;border:0;display:block}
   .mv-note{margin:12px 0 0;color:var(--muted);font-size:.94rem}
   .mv-note a{font-weight:700}
-  /* FACEBOOK PAGE PLUGIN: live fan-page timeline */
-  .fb-feed-title{font-family:"Noto Serif TC",serif;font-size:1.15rem;margin:22px 0 10px}
-  .fb-feed{display:flex;justify-content:center}
-  .fb-page{max-width:100%}
+  /* FACEBOOK FEED CELL: live fan-page timeline as a work-card-sized grid cell */
+  .fb-feed-card{padding:18px;display:flex;flex-direction:column;gap:12px}
+  .fb-feed-head{display:flex;align-items:center;gap:10px}
+  .fb-feed-head .fb-name{font-weight:800;line-height:1.35}
+  .fb-feed-head .fb-sub{font-size:.85rem;color:var(--muted)}
+  .fb-feed-scroll{height:560px;overflow-y:scroll;border:1px solid var(--line2);border-radius:12px;background:var(--surface2)}
+  .fb-feed-more{font-size:.88rem;color:var(--muted);text-align:center}
   .featured-badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--plum);color:#fff}
   @media(prefers-color-scheme:dark){.featured-badge{background:var(--accent);color:var(--accent-ink)}}
   .work-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
@@ -168,6 +171,8 @@
     </div>
 
     <!-- 作品由 works/index.json 動態載入，每頁 12 首；歌詞點開才載入 -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v21.0"></script>
     <div class="works-grid" id="worksGrid">
       <div class="empty"><h3>作品載入中…</h3><p>請稍候，作品正在載入。</p></div>
     </div>
@@ -185,15 +190,6 @@
     </div>
     <div class="mv-frame"><iframe title="光影維度 MV - SPH AI創作家" src="https://www.youtube.com/embed/unQGIrjJtEo" width="760" height="428" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <p class="mv-note">一首寫給深夜相愛的人的歌。把門反鎖，把世界關在外面，今夜，只屬於我們兩個人。<a href="https://youtu.be/unQGIrjJtEo" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a> · 更多影片請見 <a href="https://www.youtube.com/@SPH.AI.Creator" target="_blank" rel="noopener">YouTube 主頁</a></p>
-    <div id="fb-root"></div>
-    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v21.0"></script>
-    <h3 class="fb-feed-title">粉絲專頁最新貼文</h3>
-    <div class="fb-feed">
-      <div class="fb-page" data-href="https://www.facebook.com/SPH.AI.Creator" data-tabs="timeline" data-width="500" data-height="700" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="false">
-        <blockquote cite="https://www.facebook.com/SPH.AI.Creator" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/SPH.AI.Creator">SPH AI創作家</a></blockquote>
-      </div>
-    </div>
-    <p class="hint">如果看不到貼文，請直接前往 <a href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener">粉絲專頁 SPH AI創作家</a>。</p>
   </section>
 
 
@@ -313,6 +309,14 @@
     });
   }
 
+  function fbFeedCellHtml(){
+    return '<article class="card fb-feed-card">'
+      + '<div class="fb-feed-head"><span class="avatar">SPH</span><div><div class="fb-name">SPH AI創作家</div><div class="fb-sub">粉絲專頁 · 最新貼文</div></div></div>'
+      + '<div class="fb-feed-scroll"><div class="fb-page" data-href="https://www.facebook.com/SPH.AI.Creator" data-tabs="timeline" data-width="500" data-height="640" data-small-header="true" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="false"><blockquote cite="https://www.facebook.com/SPH.AI.Creator" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/SPH.AI.Creator">SPH AI創作家</a></blockquote></div></div>'
+      + '<a class="fb-feed-more" href="https://www.facebook.com/share/19zZYZC8yA/?" target="_blank" rel="noopener">在 Facebook 查看粉絲專頁 ↗</a>'
+      + '</article>';
+  }
+
   function renderWorks(){
     var grid=$('worksGrid'), empty=$('emptyState'), count=$('worksCount');
     if(!grid) return;
@@ -339,7 +343,7 @@
     empty.style.display='none'; grid.style.display='grid';
     var start=(currentPage-1)*PAGE_SIZE;
     var pageItems=list.slice(start, start+PAGE_SIZE);
-    grid.innerHTML = pageItems.map(function(w){
+    var cards = pageItems.map(function(w){
       var info = w.suno ? parseSuno(w.suno) : null;
       var frameHtml = '';
       if(info && info.embedUrl){
@@ -358,7 +362,10 @@
         + lyricsHtml
         + '<div class="work-links">'+sunoLink+copyBtn+'</div>'
         + '</article>';
-    }).join('');
+    });
+    if(currentPage===1){ cards.splice(1, 0, fbFeedCellHtml()); }
+    grid.innerHTML = cards.join('');
+    if(window.FB && FB.XFBML){ try{ FB.XFBML.parse(grid); }catch(e){} }
     grid.querySelectorAll('.work-frame').forEach(function(wf){ armFrameIn(wf); });
     grid.querySelectorAll('[data-copy]').forEach(function(b){
       b.addEventListener('click', function(){
