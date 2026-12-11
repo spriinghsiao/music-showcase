@@ -9,6 +9,15 @@
     "title": "[祐] ぬくもりの夢 v2026.11"
   },
   {
+    "_id": "suno-c48e41d4-2222-4441-a167-e17696d877c5",
+    "embed": "https://suno.com/embed/c48e41d4-2222-4441-a167-e17696d877c5",
+    "featured": true,
+    "intro": "",
+    "mood": "電音、舞曲、808",
+    "suno": "https://suno.com/song/c48e41d4-2222-4441-a167-e17696d877c5",
+    "title": "[猫音NeKo] 優雅なぽちゃオタク v2026.12"
+  },
+  {
     "_id": "suno-06b32801-86dc-4da7-b92b-270342bae3dc",
     "embed": "https://suno.com/embed/06b32801-86dc-4da7-b92b-270342bae3dc",
     "featured": false,
@@ -27,6 +36,15 @@
     "title": "[祐] 身體節拍 (Body Rhythm) v2026.11"
   },
   {
+    "_id": "suno-4399d2af-1ad4-4c11-9f39-f2719ad0ccd1",
+    "embed": "https://suno.com/embed/4399d2af-1ad4-4c11-9f39-f2719ad0ccd1",
+    "featured": false,
+    "intro": "",
+    "mood": "浪漫、夢幻",
+    "suno": "https://suno.com/song/4399d2af-1ad4-4c11-9f39-f2719ad0ccd1",
+    "title": "[祐] 星夜 (Starry Night) v2026.11"
+  },
+  {
     "_id": "suno-2605778e-adcd-4672-857f-06fba5672734",
     "embed": "https://suno.com/embed/2605778e-adcd-4672-857f-06fba5672734",
     "featured": false,
@@ -36,12 +54,30 @@
     "title": "[祐] 只為你唱的... 笨蛋情歌 v 2026.11"
   },
   {
-    "_id": "suno-4399d2af-1ad4-4c11-9f39-f2719ad0ccd1",
-    "embed": "https://suno.com/embed/4399d2af-1ad4-4c11-9f39-f2719ad0ccd1",
+    "_id": "suno-06554a8f-47e6-4847-aa2e-57e68d0d887f",
+    "embed": "https://suno.com/embed/06554a8f-47e6-4847-aa2e-57e68d0d887f",
     "featured": false,
     "intro": "",
-    "mood": "浪漫、夢幻",
-    "suno": "https://suno.com/song/4399d2af-1ad4-4c11-9f39-f2719ad0ccd1",
-    "title": "[祐] 星夜 (Starry Night) v2026.11"
+    "mood": "抒情",
+    "suno": "https://suno.com/song/06554a8f-47e6-4847-aa2e-57e68d0d887f",
+    "title": "[祐] 觀景窗 Folk Version v2026.11"
+  },
+  {
+    "_id": "suno-921dd2b9-d84b-4fb8-ae84-3f22010638d3",
+    "embed": "https://suno.com/embed/921dd2b9-d84b-4fb8-ae84-3f22010638d3",
+    "featured": false,
+    "intro": "",
+    "mood": "電音",
+    "suno": "https://suno.com/song/921dd2b9-d84b-4fb8-ae84-3f22010638d3",
+    "title": "[猫音NeKo] ハートシーフ v2026.11"
+  },
+  {
+    "_id": "suno-d50a2fc3-5a45-4581-8fa0-419dd74c8a31",
+    "embed": "https://suno.com/embed/d50a2fc3-5a45-4581-8fa0-419dd74c8a31",
+    "featured": false,
+    "intro": "",
+    "mood": "電音、憂傷",
+    "suno": "https://suno.com/song/d50a2fc3-5a45-4581-8fa0-419dd74c8a31",
+    "title": "[猫音NeKo] 壞掉的洋娃娃 v2026.11"
   }
 ]
