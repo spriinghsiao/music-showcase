@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://suno.com https://*.suno.com; child-src https://suno.com https://*.suno.com; connect-src 'self' https://suno.com https://*.suno.com; media-src 'self' https://suno.com https://*.suno.com; object-src 'none'; base-uri 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://suno.com https://*.suno.com https://www.youtube.com; child-src https://suno.com https://*.suno.com https://www.youtube.com; connect-src 'self' https://suno.com https://*.suno.com; media-src 'self' https://suno.com https://*.suno.com; object-src 'none'; base-uri 'self'"/>
 <link rel="icon" href="data:,"/>
 <title>SPH AI 創作家 · 音樂創作展示 | 粉絲專頁</title>
 <meta name="description" content="粉絲專頁「SPH AI創作家」的音樂作品展示區：情歌作品、簡介、精選歌詞與 Suno 試聽，邊聽邊讀每一首歌的故事。"/>
@@ -100,6 +100,10 @@
   .lyrics-text{white-space:pre-wrap;font-size:.92rem;color:var(--muted);margin-top:6px;line-height:1.8}
   .work-frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111}
   .work-frame iframe{width:100%;height:240px;border:0;display:block}
+  .mv-frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111;aspect-ratio:16/9}
+  .mv-frame iframe{width:100%;height:100%;border:0;display:block}
+  .mv-note{margin:12px 0 0;color:var(--muted);font-size:.94rem}
+  .mv-note a{font-weight:700}
   .featured-badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--plum);color:#fff}
   @media(prefers-color-scheme:dark){.featured-badge{background:var(--accent);color:var(--accent-ink)}}
   .work-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
@@ -140,6 +144,17 @@
     </div>
   </header>
 
+  <!-- 最新 MV -->
+  <section id="latest-mv">
+    <div class="sec-head">
+      <div>
+        <h2>最新 MV</h2>
+        <p>如果有一道光，能帶你走進另一個維度，你願意跟我走嗎？</p>
+      </div>
+    </div>
+    <div class="mv-frame"><iframe title="光影維度 MV - SPH AI創作家" src="https://www.youtube.com/embed/unQGIrjJtEo" width="760" height="428" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <p class="mv-note">一首寫給深夜相愛的人的歌。把門反鎖，把世界關在外面，今夜，只屬於我們兩個人。<a href="https://youtu.be/unQGIrjJtEo" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a> · 更多影片請見 <a href="https://www.youtube.com/@SPH.AI.Creator" target="_blank" rel="noopener">YouTube 主頁</a></p>
+  </section>
   <!-- WORKS -->
   <section id="works">
     <div class="sec-head">
